@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>NEXORA - Regarde. Crée. Partage.</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+  <!-- BARRE LATÉRALE -->
+  <aside class="sidebar" id="sidebar">
+
+    <a href="#" class="brand" data-page="home">
+      <span class="brand-icon">N</span>
+      <span>NEXORA</span>
+    </a>
+
+    <p class="side-title">DÉCOUVRIR</p>
+
+    <nav>
+      <button class="nav-link active" data-page="home">⌂ Accueil</button>
+      <button class="nav-link" data-page="trending">↗ Tendances</button>
+      <button class="nav-link" data-page="subscriptions">▣ Abonnements</button>
+      <button class="nav-link" data-page="library">▤ Bibliothèque</button>
+    </nav>
+
+    <p class="side-title creator-title">CRÉATEUR</p>
+
+    <nav>
+      <button class="nav-link" data-page="studio">＋ Studio créateur</button>
+      <button class="nav-link" data-page="profile">◎ Mon profil</button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="promo">
+        <span>✦</span>
+        <h3>Ta créativité mérite une scène.</h3>
+        <p>Publie ta première vidéo sur NEXORA.</p>
+        <button class="btn btn-white" data-page="studio">
+          Créer une vidéo
+        </button>
+      </div>
+      <small>© 2026 NEXORA</small>
+    </div>
+
+  </aside>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="main">
+
+    <!-- BARRE DU HAUT -->
+    <header class="topbar">
+
+      <button class="menu-button" id="menuToggle">☰</button>
+
+      <a class="mobile-brand" href="#" data-page="home">NEXORA</a>
+
+      <form class="search" id="searchForm">
+        <span>⌕</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Rechercher une vidéo ou un créateur..."
+        >
+        <button type="submit">Rechercher</button>
+      </form>
+
+      <div class="top-actions">
+        <button class="btn btn-create" data-page="studio">
+          ＋ Créer
+        </button>
+        <div id="accountArea"></div>
+      </div>
+
+    </header>
+
+    <!-- PAGE -->
+    <div class="content">
+
+      <!-- ACCUEIL -->
+      <section class="hero" id="hero">
+
+        <div class="hero-content">
+
+          <div class="eyebrow">
+            <span class="green-dot"></span>
+            LE MONDE DES CRÉATEURS
+          </div>
+
+          <h1>
+            Les idées méritent<br>
+            <span>de prendre vie.</span>
+          </h1>
+
+          <p>
+            Découvre des vidéos qui t'inspirent.
+            Partage ce que tu aimes.
+            Crée quelque chose d'unique.
+          </p>
+
+          <div class="hero-buttons">
+            <button class="btn btn-primary" data-page="trending">
+              Explorer les vidéos →
+            </button>
+
+            <button class="btn btn-secondary" data-page="studio">
+              Devenir créateur
+            </button>
+          </div>
+
+        </div>
+
+        <div class="hero-art">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="hero-card card-back">✦</div>
+          <div class="hero-card card-front">
+            <span>PLAY</span>
+            <b>▶</b>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- CATÉGORIES -->
+      <div class="categories" id="categories">
+
+        <button class="chip selected" data-category="Tout">Tout</button>
+        <button class="chip" data-category="Gaming">Gaming</button>
+        <button class="chip" data-category="Musique">Musique</button>
+        <button class="chip" data-category="Technologie">Technologie</button>
+        <button class="chip" data-category="Lifestyle">Lifestyle</button>
+        <button class="chip" data-category="Sport">Sport</button>
+        <button class="chip" data-category="Éducation">Éducation</button>
+        <button class="chip" data-category="Humour">Humour</button>
+
+      </div>
+
+      <!-- LISTE DES VIDÉOS -->
+      <section class="videos-section">
+
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">À NE PAS MANQUER</span>
+            <h2 id="feedTitle">Pour toi</h2>
+          </div>
+
+          <button class="text-button" data-page="trending">
+            Voir les tendances →
+          </button>
+        </div>
+
+        <div class="video-grid" id="videoGrid"></div>
+
+      </section>
+
+      <footer>
+        NEXORA © 2026 — Regarde. Crée. Partage.
+      </footer>
+
+    </div>
+  </main>
+</div>
+
+<!-- FENÊTRE MODALE -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+
+  <div class="modal">
+
+    <button class="modal-close" id="modalClose">×</button>
+
+    <div id="modalContent"></div>
+
+  </div>
+
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
