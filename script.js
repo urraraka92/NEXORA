@@ -1,87 +1,195 @@
 
 /* =========================================
    NEXORA - JAVASCRIPT
-   Fonctionnement de la plateforme
+   Catalogue YouTube + fonctions du site
 ========================================= */
 
 const STORAGE_KEY = "nexora_demo_v2";
 
 /* =========================================
-   DONNÉES DE DÉMONSTRATION
+   CATALOGUE DE VIDÉOS YOUTUBE
 ========================================= */
 
 const sampleVideos = [
   {
-    id: "s1",
-    title: "Les plus beaux paysages à découvrir",
-    creator: "Mila Explore",
-    category: "Lifestyle",
-    views: 128400,
-    duration: "12:48",
-    colors: ["#365e77", "#42b5a5"],
-    symbol: "✦",
-    description: "Une escapade à travers des paysages incroyables.",
-    likes: 2400
-  },
-  {
-    id: "s2",
-    title: "J'ai construit mon premier setup gaming",
-    creator: "Alex Play",
-    category: "Gaming",
-    views: 84200,
-    duration: "18:06",
-    colors: ["#6241a3", "#b14e9c"],
-    symbol: "⌘",
-    description: "Découverte de mon espace gaming.",
-    likes: 1800
-  },
-  {
-    id: "s3",
-    title: "Comprendre l'IA en moins de 10 minutes",
-    creator: "TechMinute",
-    category: "Technologie",
-    views: 210300,
-    duration: "09:32",
-    colors: ["#126c78", "#5648a9"],
-    symbol: "◎",
-    description: "Une introduction simple à l'intelligence artificielle.",
-    likes: 5100
-  },
-  {
-    id: "s4",
-    title: "Une session musique pour se concentrer",
-    creator: "Noah Sounds",
-    category: "Musique",
-    views: 56300,
-    duration: "31:20",
-    colors: ["#9c593d", "#563a75"],
-    symbol: "♫",
-    description: "Des sons pour accompagner ton travail.",
-    likes: 970
-  },
-  {
-    id: "s5",
-    title: "5 exercices pour progresser au basket",
-    creator: "Coach Sam",
-    category: "Sport",
-    views: 99300,
-    duration: "07:15",
-    colors: ["#9b5b28", "#b48c42"],
-    symbol: "◉",
-    description: "Des exercices pour travailler ses fondamentaux.",
-    likes: 2100
-  },
-  {
-    id: "s6",
-    title: "Pourquoi apprendre à coder aujourd'hui ?",
-    creator: "Code Facile",
+    id: "yt1",
+    youtubeId: "Rsxao9ptdmI",
+    title: "Beating 5 Scam Arcade Games with Science",
+    creator: "Mark Rober",
     category: "Éducation",
-    views: 47200,
-    duration: "14:02",
-    colors: ["#236b58", "#3984a2"],
-    symbol: "{ }",
-    description: "Les bases pour commencer la programmation.",
-    likes: 1200
+    views: 0,
+    duration: "YouTube",
+    symbol: "🔬",
+    description: "Une expérience scientifique et des robots impressionnants.",
+    likes: 0
+  },
+  {
+    id: "yt2",
+    youtubeId: "6bH9Qb_feRY",
+    title: "High Speed Sports Battle",
+    creator: "Dude Perfect",
+    category: "Sport",
+    views: 0,
+    duration: "YouTube",
+    symbol: "🏀",
+    description: "Des défis et des performances sportives.",
+    likes: 0
+  },
+  {
+    id: "yt3",
+    youtubeId: "F8UFGu2M2gM",
+    title: "How simple ideas lead to scientific discoveries",
+    creator: "TED-Ed",
+    category: "Éducation",
+    views: 0,
+    duration: "YouTube",
+    symbol: "💡",
+    description: "Des idées simples qui peuvent mener à de grandes découvertes.",
+    likes: 0
+  },
+  {
+    id: "yt4",
+    youtubeId: "p4pWafuvdrY",
+    title: "How do ocean currents work?",
+    creator: "TED-Ed",
+    category: "Éducation",
+    views: 0,
+    duration: "YouTube",
+    symbol: "🌊",
+    description: "Découvre le fonctionnement des courants océaniques.",
+    likes: 0
+  },
+  {
+    id: "yt5",
+    youtubeId: "XqZsoesa55w",
+    title: "Baby Shark Dance",
+    creator: "Pinkfong",
+    category: "Musique",
+    views: 0,
+    duration: "YouTube",
+    symbol: "🎵",
+    description: "Une chanson très connue de Pinkfong.",
+    likes: 0
+  },
+  {
+    id: "yt6",
+    youtubeId: "kJQP7kiw5Fk",
+    title: "Luis Fonsi - Despacito",
+    creator: "Luis Fonsi",
+    category: "Musique",
+    views: 0,
+    duration: "YouTube",
+    symbol: "🎶",
+    description: "Le clip officiel de Despacito.",
+    likes: 0
+  },
+  {
+    id: "yt7",
+    youtubeId: "JGwWNGJdvx8",
+    title: "Ed Sheeran - Shape of You",
+    creator: "Ed Sheeran",
+    category: "Musique",
+    views: 0,
+    duration: "YouTube",
+    symbol: "🎤",
+    description: "Le clip officiel de Shape of You.",
+    likes: 0
+  },
+  {
+    id: "yt8",
+    youtubeId: "9bZkp7q19f0",
+    title: "PSY - GANGNAM STYLE",
+    creator: "officialpsy",
+    category: "Musique",
+    views: 0,
+    duration: "YouTube",
+    symbol: "🎵",
+    description: "Le clip officiel de Gangnam Style.",
+    likes: 0
+  },
+  {
+    id: "yt9",
+    youtubeId: "OPf0YbXqDm0",
+    title: "Mark Ronson - Uptown Funk",
+    creator: "Mark Ronson",
+    category: "Musique",
+    views: 0,
+    duration: "YouTube",
+    symbol: "🎧",
+    description: "Le clip officiel d'Uptown Funk.",
+    likes: 0
+  },
+  {
+    id: "yt10",
+    youtubeId: "F4tHL8reNCs",
+    title: "Johny Johny Yes Papa",
+    creator: "LooLoo Kids",
+    category: "Musique",
+    views: 0,
+    duration: "YouTube",
+    symbol: "🎼",
+    description: "Une chanson animée.",
+    likes: 0
+  },
+  {
+    id: "yt11",
+    youtubeId: "l4WNrvVjiTw",
+    title: "Bath Song",
+    creator: "CoComelon",
+    category: "Musique",
+    views: 0,
+    duration: "YouTube",
+    symbol: "🎵",
+    description: "Une chanson animée de CoComelon.",
+    likes: 0
+  },
+  {
+    id: "yt12",
+    youtubeId: "dMH0bHeiRNg",
+    title: "Evolution of Dance",
+    creator: "Evolution of Dance",
+    category: "Humour",
+    views: 0,
+    duration: "YouTube",
+    symbol: "💃",
+    description: "Une vidéo de danse devenue célèbre.",
+    likes: 0
+  },
+  {
+    id: "yt13",
+    youtubeId: "jNQXAC9IVRw",
+    title: "Me at the zoo",
+    creator: "jawed",
+    category: "Lifestyle",
+    views: 0,
+    duration: "YouTube",
+    symbol: "🦁",
+    description: "Une vidéo historique de YouTube.",
+    likes: 0
+  },
+  {
+    id: "yt14",
+    youtubeId: "KYniUCGPGLs",
+    title: "Masha and the Bear",
+    creator: "Get Movies",
+    category: "Humour",
+    views: 0,
+    duration: "YouTube",
+    symbol: "🐻",
+    description: "Un épisode animé de Masha et Michka.",
+    likes: 0
+  },
+  {
+    id: "yt15",
+    youtubeId: "YqeW9_5kURI",
+    title: "Major Lazer & DJ Snake - Lean On",
+    creator: "Major Lazer",
+    category: "Musique",
+    views: 0,
+    duration: "YouTube",
+    symbol: "🎧",
+    description: "Le clip officiel de Lean On.",
+    likes: 0
   }
 ];
 
@@ -374,25 +482,31 @@ function openAuth(mode) {
 ========================================= */
 
 function createVideoCard(video) {
-  const thumbnail = video.objectUrl
-    ? `
+  let thumbnail = "";
+
+  if (video.objectUrl) {
+    thumbnail = `
       <video
         muted
         preload="metadata"
         src="${escapeHTML(video.objectUrl)}"
       ></video>
-    `
-    : `
-      <div
-        class="thumb-placeholder"
-        style="
-          --c1:${video.colors[0]};
-          --c2:${video.colors[1]};
-        "
+    `;
+  } else if (video.youtubeId) {
+    thumbnail = `
+      <img
+        src="https://img.youtube.com/vi/${encodeURIComponent(video.youtubeId)}/hqdefault.jpg"
+        alt="${escapeHTML(video.title)}"
+        loading="lazy"
       >
-        ${escapeHTML(video.symbol)}
+    `;
+  } else {
+    thumbnail = `
+      <div class="thumb-placeholder">
+        ${escapeHTML(video.symbol || "▶")}
       </div>
     `;
+  }
 
   return `
     <article
@@ -423,8 +537,7 @@ function createVideoCard(video) {
           <p>${escapeHTML(video.creator)}</p>
 
           <div class="card-stats">
-            ${formatViews(video.views)}
-            · ${escapeHTML(video.age || "Récemment")}
+            ${video.youtubeId ? "Vidéo YouTube" : formatViews(video.views)}
           </div>
 
         </div>
@@ -803,8 +916,10 @@ function openVideo(id) {
 
   const comments = state.comments[id] || [];
 
-  const player = video.objectUrl
-    ? `
+  let player = "";
+
+  if (video.objectUrl) {
+    player = `
       <div class="player">
         <video
           src="${escapeHTML(video.objectUrl)}"
@@ -813,14 +928,29 @@ function openVideo(id) {
           playsinline
         ></video>
       </div>
-    `
-    : `
+    `;
+  } else if (video.youtubeId) {
+    player = `
+      <div class="player">
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(video.youtubeId)}?autoplay=1&rel=0"
+          title="${escapeHTML(video.title)}"
+          style="width:100%;height:100%;border:0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+    `;
+  } else {
+    player = `
       <div class="player">
         <div class="player-placeholder">
           ${escapeHTML(video.symbol)}
         </div>
       </div>
     `;
+  }
 
   openModal(`
     <div class="video-detail">
@@ -832,7 +962,7 @@ function openVideo(id) {
       <div class="detail-row">
         <span>
           ${escapeHTML(video.creator)}
-          · ${formatViews(video.views)}
+          · ${video.youtubeId ? "YouTube" : formatViews(video.views)}
         </span>
 
         <span>${escapeHTML(video.category)}</span>
@@ -841,6 +971,20 @@ function openVideo(id) {
       <p class="sub" style="margin-top:12px">
         ${escapeHTML(video.description)}
       </p>
+
+      ${
+        video.youtubeId
+          ? `<p class="sub">
+              Cette vidéo est diffusée par le lecteur officiel YouTube.
+              <a
+                href="https://www.youtube.com/watch?v=${encodeURIComponent(video.youtubeId)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                style="color:#b3a5ff"
+              >Ouvrir sur YouTube ↗</a>
+            </p>`
+          : ""
+      }
 
       <div class="detail-actions">
 
