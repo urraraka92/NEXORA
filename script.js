@@ -7,6 +7,27 @@
 const STORAGE_KEY = "nexora_demo_v2";
 
 /* =========================================
+   CONFIGURATION YOUTUBE API
+========================================= */
+
+// Remplace cette valeur par ta clé API YouTube Data API v3.
+const YOUTUBE_API_KEY = "COLLE_TA_CLE_API_ICI";
+
+const YOUTUBE_API_URL = "https://www.googleapis.com/youtube/v3";
+
+let apiVideos = [];
+
+const youtubeCategories = [
+  { query: "clips musicaux officiels populaires", category: "Musique" },
+  { query: "gaming jeux vidéo populaires", category: "Gaming" },
+  { query: "sport highlights populaires", category: "Sport" },
+  { query: "science éducation expériences", category: "Éducation" },
+  { query: "humour divertissement populaire", category: "Humour" },
+  { query: "technologie nouveautés populaires", category: "Technologie" },
+  { query: "voyage lifestyle populaires", category: "Lifestyle" }
+];
+
+/* =========================================
    CATALOGUE DE VIDÉOS YOUTUBE
 ========================================= */
 
@@ -194,6 +215,158 @@ const sampleVideos = [
 ];
 
 /* =========================================
+   CHARGEMENT DES 100 VIDÉOS YOUTUBE
+========================================= */
+
+async function youtubeRequest(endpoint, params) {
+  const url = new URL(`${YOUTUBE_API_URL}/${endpoint}`);
+
+  Object.entries({
+    ...params,
+    key: YOUTUBE_API_KEY
+  }).forEach(([key, value]) => {
+    url.searchParams.set(key, value);
+  });
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+
+    throw new Error(
+      error.error?.message || "Erreur de connexion à YouTube."
+    );
+  }
+
+  return response.json();
+}
+
+function getCategoryFromYoutube(categoryId, fallback) {
+  const categories = {
+    "10": "Musique",
+    "20": "Gaming",
+    "17": "Sport",
+    "27": "Éducation",
+    "28": "Technologie",
+    "24": "Humour",
+    "19": "Lifestyle",
+    "22": "Lifestyle",
+    "23": "Humour"
+  };
+
+  return categories[categoryId] || fallback || "Autre";
+}
+
+async function loadPopularYouTubeVideos() {
+  if (
+    !YOUTUBE_API_KEY ||
+    YOUTUBE_API_KEY === "COLLE_TA_CLE_API_ICI"
+  ) {
+    console.info(
+      "NEXORA : ajoute une clé API YouTube pour charger les vidéos supplémentaires."
+    );
+    return;
+  }
+
+  try {
+    showToast("Chargement des vidéos YouTube...");
+
+    const foundVideos = new Map();
+
+    // Recherche dans plusieurs catégories.
+    for (const categoryInfo of youtubeCategories) {
+      try {
+        const result = await youtubeRequest("search", {
+          part: "snippet",
+          type: "video",
+          q: categoryInfo.query,
+          order: "viewCount",
+          maxResults: 50,
+          regionCode: "FR",
+          relevanceLanguage: "fr",
+          safeSearch: "strict",
+          videoEmbeddable: "true"
+        });
+
+        for (const item of result.items || []) {
+          const videoId = item.id?.videoId;
+
+          if (!videoId || foundVideos.has(videoId)) {
+            continue;
+          }
+
+          foundVideos.set(videoId, {
+            youtubeId: videoId,
+            fallbackCategory: categoryInfo.category,
+            snippet: item.snippet
+          });
+        }
+      } catch (error) {
+        console.warn(
+          `Recherche YouTube impossible pour ${categoryInfo.category}:`,
+          error
+        );
+      }
+    }
+
+    const videoIds = [...foundVideos.keys()];
+
+    if (videoIds.length === 0) {
+      showToast("Aucune vidéo YouTube trouvée.");
+      return;
+    }
+
+    const detailedVideos = [];
+
+    // L'API videos.list accepte jusqu'à 50 identifiants par requête.
+    for (let i = 0; i < videoIds.length; i += 50) {
+      const batch = videoIds.slice(i, i + 50);
+
+      const result = await youtubeRequest("videos", {
+        part: "snippet,statistics,status",
+        id: batch.join(",")
+      });
+
+      detailedVideos.push(...(result.items || []));
+    }
+
+    apiVideos = detailedVideos
+      .filter(video => video.status?.embeddable !== false)
+      .map(video => {
+        const fallback = foundVideos.get(video.id);
+
+        const snippet = video.snippet || fallback?.snippet || {};
+
+        return {
+          id: "youtube_" + video.id,
+          youtubeId: video.id,
+          title: snippet.title || "Vidéo YouTube",
+          creator: snippet.channelTitle || "Créateur YouTube",
+          category: getCategoryFromYoutube(
+            snippet.categoryId,
+            fallback?.fallbackCategory
+          ),
+          views: Number(video.statistics?.viewCount || 0),
+          duration: "YouTube",
+          symbol: "▶",
+          description: snippet.description || "Vidéo YouTube.",
+          likes: 0
+        };
+      })
+      .sort((a, b) => b.views - a.views)
+      .slice(0, 100);
+
+    renderFeed();
+
+    showToast(`${apiVideos.length} vidéos YouTube ajoutées !`);
+
+  } catch (error) {
+    console.error("Erreur YouTube API :", error);
+    showToast("Impossible de charger les vidéos YouTube.");
+  }
+}
+
+/* =========================================
    ÉTAT DE L'APPLICATION
 ========================================= */
 
@@ -249,7 +422,24 @@ function getUser() {
 }
 
 function allVideos() {
-  return [...uploadedVideos, ...sampleVideos];
+  const videos = [
+    ...uploadedVideos,
+    ...sampleVideos,
+    ...apiVideos
+  ];
+
+  const seen = new Set();
+
+  return videos.filter(video => {
+    if (!video.youtubeId) return true;
+
+    if (seen.has(video.youtubeId)) {
+      return false;
+    }
+
+    seen.add(video.youtubeId);
+    return true;
+  });
 }
 
 function escapeHTML(value) {
@@ -537,7 +727,9 @@ function createVideoCard(video) {
           <p>${escapeHTML(video.creator)}</p>
 
           <div class="card-stats">
-            ${video.youtubeId ? "Vidéo YouTube" : formatViews(video.views)}
+            ${video.youtubeId
+              ? formatViews(video.views)
+              : formatViews(video.views)}
           </div>
 
         </div>
@@ -1174,3 +1366,6 @@ document.getElementById("menuToggle").onclick = () => {
 
 renderAccount();
 renderFeed();
+
+// Charge les vidéos supplémentaires après l'affichage initial.
+loadPopularYouTubeVideos();
